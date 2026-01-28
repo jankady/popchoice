@@ -4,7 +4,7 @@ import {recommendMovie} from './searchMovie.js'
 
 
 function App() {
-
+    recommendMovie()
     const [page, setPage] = useState(1);
 
     function changePage(e) {

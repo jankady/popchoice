@@ -1,7 +1,15 @@
 import { supabase, openai} from "./config.js";
 
 export async function recommendMovie(query) {
-    createEmbedding(query)
+    const queryEmbedding = await createEmbedding(query);
+
+    const { data, error } = await supabase
+        .rpc('match_movie_recommendation', {
+            query_embedding: queryEmbedding,
+            match_count: 3,
+            match_threshold: 0.6
+        });
+
 }
 
 async function createEmbedding(text) {
@@ -12,7 +20,9 @@ async function createEmbedding(text) {
         encoding_format: "float",
     });
 
-    console.log(embedding)
+    console.log(embedding.data[0].embedding);
+
+    return embedding.data[0].embedding
 }
 
 
