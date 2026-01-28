@@ -16,14 +16,12 @@
     max-width: 720px;
     height: 100vh;
     margin: 0 auto;
-    border: 1px solid red;
-    text-align: center;
+    padding: 1rem;
+    /*border: 1px solid red;*/
     /*justify-content: center;*/
 }
-
-h1 {
-  font-size: 3.2rem;
-  line-height: 1.1;
+header {
+    text-align: center;
 }
 .logo {
     width: 120px;
@@ -34,8 +32,58 @@ h1 {
     font-family: 'Carter One', cursive;
     margin-top: 0.5rem;
     margin-bottom: 1.5rem;
+    font-size: 2rem;
 }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0 auto;
+}
+
+form textarea {
+    margin-bottom: 1rem;
+    max-width: 500px;
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    background: #3B4877;
+    height: 4rem;
+    resize: none;
+    color: #05060C;
+    font-weight: bold;
+    overflow: auto;
+    outline: none;
+    line-height: 1.1;
+}
+
+form label {
+    font-size: 1rem;
+}
+
+form textarea::placeholder {
+    color: #ffffff;
+    opacity: 0.7;
+}
+
+form textarea:focus
+{
+    color: #ffffff;
+    border: none;
+}
+
 
 button {
   cursor: pointer;
+    background-color: #51E08A;
+    width: 150px;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #05060C;
+    margin: 0 auto;
 }
