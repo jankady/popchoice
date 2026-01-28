@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import Header from './Header.jsx'
+import { supabase, openai} from "./config.js";
 
 function App() {
 
-
-  return (
+    return (
     <>
         <Header/>
         <form id="mainForm">
