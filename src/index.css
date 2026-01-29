@@ -34,6 +34,10 @@ header {
     margin-bottom: 1.5rem;
     font-size: 2rem;
 }
+h2 {
+    margin: 0 auto;
+    margin-bottom: 0.6rem;
+}
 
 form {
     display: flex;
@@ -74,7 +78,6 @@ form textarea:focus
     border: none;
 }
 
-
 button {
   cursor: pointer;
     background-color: #51E08A;
@@ -85,5 +88,19 @@ button {
     font-size: 1rem;
     font-weight: bold;
     color: #05060C;
-    margin: 0 auto;
+    margin: 0.6rem auto;
+
+}
+.duration {
+    margin-bottom: 1rem;
+}
+
+.img-poster {
+    width: 80%;
+    max-width: 300px;
+
+    height: auto;
+    margin: 1rem auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
