@@ -10,7 +10,13 @@ export async function recommendMovie(query) {
                 match_count: 3,
                 match_threshold: 0.6
             });
-        console.log(data, error)
+        if (error) {
+            throw new Error("Error connect to DB"+error);
+        }
+       const aiResponse = await humanizeMessage(query, data[0].content);
+        console.log(aiResponse)
+        const object = JSON.parse(aiResponse);
+        return object;
     }
     catch (err) {
         console.error("Error in recommendMovie:", err);
@@ -37,4 +43,21 @@ async function createEmbedding(text) {
 
 }
 
+async function humanizeMessage(userMessage, movieContent) {
+    const completion = await openai.chat.completions.create({
+        model: "gpt-5-mini",
+        messages: [
+            { role: "system", content: "You are a expert in movie recommendation." +
+                    "You are friendly to the users. Do not thank the user just send him what he wants" +
+                    "The users will give you 1) their favorite move and tell you maybe why," +
+                    " 2) then they will tell you they are in mood for something clasical or new and last 3) they want something fun or serious." +
+                    "Your job is to help the user know and get more familiar with recommended movie for them. The movie will be in the 'content:'" +
+                    "You will return to me JSON with this properties: title, timeduration, description, year of the movie." +
+                    "VERY IMPORTANT" +
+                    "if you don't the anwser tell them just: 'Sorry I don't know the anwser' and nothing else. Do not make up any own sentence" },
+            { role: "user", content: `User questions: ${userMessage} content: ${movieContent}`}]
 
+    });
+    // console.log(completion.choices[0].message.content);
+    return completion.choices[0].message.content;
+}
