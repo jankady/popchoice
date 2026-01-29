@@ -1,4 +1,4 @@
-import popcornLogo from '/public/popcorn.png';
+import popcornLogo from '/src/assets/popcorn.png';
 
 export default function Header() {
 
